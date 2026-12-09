@@ -108,6 +108,18 @@
         "kromoss_int8_convrot.safetensors",
         "8-steps-dmd-lora.safetensors"
       ]
+    },
+    "download_ideogram46": {
+      "default": false,
+      "folders": [
+        "Ideogram 4.6"
+      ],
+      "extra_models": [
+        "ideogram_4.6_int8_convrot.safetensors",
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+        "flux2-vae.safetensors"
+      ]
     }
   },
   "swap_groups": [

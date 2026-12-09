@@ -93,6 +93,9 @@ jobs:
       - run:
           name: Klein 3 token preflight and setup continuation
           command: python3 tools/test_klein3.py
+      - run:
+          name: Ideogram 4.6 token preflight, where_is_ideogram note and setup continuation
+          command: python3 tools/test_ideogram46.py
 
   validate_models:
     executor: python

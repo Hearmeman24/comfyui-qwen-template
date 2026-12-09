@@ -1085,6 +1085,78 @@
           "value": "simple"
         }
       ]
+    },
+    {
+      "id": "ideogram-4-6-text-to-image",
+      "file": "workflows/Ideogram 4.6/Ideogram 4.6 - Text to Image.json",
+      "title": "Ideogram 4.6 Text to Image",
+      "description": "Ideogram 4.6 dev text-to-image ComfyUI workflow with optional Magic Prompt rewriting and a LoRA loader.",
+      "model": "Ideogram 4.6",
+      "output": "Image",
+      "tags": [
+        "Ideogram 4.6",
+        "text-to-image",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-09T00:00:00Z",
+      "notes": [
+        "Enable download_ideogram46 and set HF_TOKEN to a token from a Hugging Face account that accepted the license at ideogram-ai/Ideogram-4.6-dev-Comfy. Requires ComfyUI v0.48.0 or newer."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Text"
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "settings": [
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Steps",
+          "value": "12"
+        }
+      ]
+    },
+    {
+      "id": "ideogram-4-6-image-edit",
+      "file": "workflows/Ideogram 4.6/Ideogram 4.6 - Image Edit.json",
+      "title": "Ideogram 4.6 Image Edit",
+      "description": "Ideogram 4.6 dev image-edit ComfyUI workflow: edit one image with up to 10 reference images, optional Magic Prompt rewriting and a LoRA loader.",
+      "model": "Ideogram 4.6",
+      "output": "Image",
+      "tags": [
+        "Ideogram 4.6",
+        "image-editing",
+        "reference",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-09T00:00:00Z",
+      "notes": [
+        "Enable download_ideogram46 and set HF_TOKEN to a token from a Hugging Face account that accepted the license at ideogram-ai/Ideogram-4.6-dev-Comfy. Requires ComfyUI v0.48.0 or newer."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Text",
+        "Image"
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "settings": [
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Steps",
+          "value": "12"
+        }
+      ]
     }
   ]
 }

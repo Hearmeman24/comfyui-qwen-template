@@ -1,0 +1,47 @@
+{
+  "id": "8f2d3c69-724d-4a4e-8b17-ef2e811b3dcb",
+  "revision": 0,
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        640,
+        560
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "# Where is Ideogram 4.6?\n\nYou set `download_ideogram46=true`, but this pod could not download Ideogram 4.6, so its workflows were not added.\n\nIdeogram 4.6 is a **gated model** on Hugging Face. The pod needs a Hugging Face token from an account that has accepted the model license.\n\n## How to fix it\n\n1. Log in to Hugging Face and open **[ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy)**. Read and accept the license (Ideogram 4.6 Non-Commercial).\n2. On the same account, create a **Read** token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens). A fine-grained token needs *Read access to contents of all public gated repos you can access*.\n3. Set the `HF_TOKEN` environment variable to that token **before you deploy** (or edit the pod's environment variables) and restart the pod. Keep `download_ideogram46=true`.\n\nOnly the missing files download on the next boot (about 20 GB the first time). This note disappears once Ideogram 4.6 is installed.\n\nThe exact reason is in the boot log: `/workspace/comfyui.log`, lines starting with `[Ideogram 4.6]`.\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653",
+      "title": "Where is Ideogram 4.6?"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        40,
+        40
+      ]
+    }
+  },
+  "version": 0.4
+}
