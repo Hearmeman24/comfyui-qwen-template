@@ -1085,6 +1085,57 @@
           "value": "simple"
         }
       ]
+    },
+    {
+      "id": "ideogram-4-6-text-to-image",
+      "file": "workflows/Ideogram 4.6/image_ideogram_4_6_text_to_image.json",
+      "title": "Ideogram 4.6 Text to Image",
+      "description": "Official Comfy-Org Ideogram 4.6 dev INT8 text-to-image workflow with optional Magic Prompt expansion.",
+      "model": "Ideogram 4.6",
+      "output": "Image",
+      "tags": [
+        "Ideogram 4.6",
+        "text-to-image",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-09T00:00:00Z",
+      "notes": [
+        "Enable download_ideogram46 and set HF_TOKEN to a token from a Hugging Face account that accepted the license at ideogram-ai/Ideogram-4.6-dev-Comfy. Requires ComfyUI v0.48.0 or newer."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Text"
+      ],
+      "outputs": [
+        "Image"
+      ]
+    },
+    {
+      "id": "ideogram-4-6-image-edit",
+      "file": "workflows/Ideogram 4.6/image_ideogram_4_6_image_edit.json",
+      "title": "Ideogram 4.6 Image Edit",
+      "description": "Official Comfy-Org Ideogram 4.6 dev INT8 image-edit workflow with optional Magic Prompt expansion.",
+      "model": "Ideogram 4.6",
+      "output": "Image",
+      "tags": [
+        "Ideogram 4.6",
+        "image-edit",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-09T00:00:00Z",
+      "notes": [
+        "Enable download_ideogram46 and set HF_TOKEN to a token from a Hugging Face account that accepted the license at ideogram-ai/Ideogram-4.6-dev-Comfy. Requires ComfyUI v0.48.0 or newer."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Text",
+        "Image"
+      ],
+      "outputs": [
+        "Image"
+      ]
     }
   ]
 }

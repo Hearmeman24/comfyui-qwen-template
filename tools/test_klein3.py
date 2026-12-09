@@ -12,7 +12,7 @@ import urllib.error
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("klein3", ROOT / "src/klein3_preflight.py")
+spec = importlib.util.spec_from_file_location("gated_preflight", ROOT / "src/gated_preflight.py")
 preflight = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(preflight)
 
@@ -85,7 +85,7 @@ class KleinTests(unittest.TestCase):
     def test_unexpected_error_is_sanitized(self):
         output = io.StringIO()
         with patch.object(preflight, "check", side_effect=RuntimeError("hf_test_secret")), contextlib.redirect_stdout(output):
-            self.assertEqual(preflight.main(), 1)
+            self.assertEqual(preflight.main(["klein3"]), 1)
         self.assertNotIn("hf_test_secret", output.getvalue())
 
     def test_hook_continues_and_disables_only_klein(self):

@@ -167,9 +167,8 @@
     "gated": true
   },
   "flux2-vae.safetensors": {
-    "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors",
-    "subdir": "vae",
-    "gated": true
+    "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/vae/flux2-vae.safetensors",
+    "subdir": "vae"
   },
   "moss_image_sft_int8_convrot.safetensors": {
     "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors",
@@ -254,5 +253,15 @@
     "url": "https://huggingface.co/Hearmeman/comfyui-template-assets/resolve/main/loras/minimax_h3_open_regenerate_2k_refiner_rank_384_bf16.safetensors",
     "subdir": "loras",
     "upstream_url": "https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/main/loras/minimax_h3_open_regenerate_2k_refiner_rank_384_bf16.safetensors"
+  },
+  "ideogram_4.6_int8_convrot.safetensors": {
+    "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/diffusion_models/ideogram_4.6_int8_convrot.safetensors",
+    "subdir": "diffusion_models",
+    "gated": true
+  },
+  "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors": {
+    "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+    "subdir": "loras",
+    "gated": true
   }
 }
