@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "sets": [
+    {
+      "folder": "MOSS Image",
+      "label": "MOSS-Image / Kromoss",
+      "description": "Text-to-image generation. Leave KROMOSS off for MOSS SFT, or turn it on for Kromoss with the 8-step LoRA."
+    },
+    {
+      "folder": "Qwen Image 2.1",
+      "label": "Qwen Image 2.1",
+      "description": "Text-to-image generation and image editing."
+    },
+    {
+      "folder": "Qwen Image",
+      "label": "Qwen Image 2512",
+      "description": "Generation variants, including a PiD upscaling graph."
+    },
+    {
+      "folder": "Qwen Image Edit",
+      "label": "Qwen Image Edit 2511",
+      "description": "Image editing and multiple camera angles."
+    },
+    {
+      "folder": "Z-Image",
+      "label": "Z-Image Turbo",
+      "description": "Generation, tiled upscaling and PiD upscaling."
+    },
+    {
+      "folder": "Krea 2",
+      "label": "Krea 2",
+      "description": "RAW plus Turbo LoRA generation, with a PiD variant."
+    },
+    {
+      "folder": "Boogu",
+      "label": "Boogu",
+      "description": "Separate Base, Turbo and Edit graphs."
+    },
+    {
+      "folder": "Flux Klein 3",
+      "label": "FLUX.3 Klein",
+      "description": "Distilled INT8 text-to-image and image editing. Requires a Hugging Face token and approved model access."
+    },
+    {
+      "folder": "Ideogram 4.6",
+      "label": "Ideogram 4.6",
+      "description": "INT8 text-to-image and image editing with up to 10 references. Requires a Hugging Face token and approved model access."
+    }
+  ],
+  "environment": {
+    "DOWNLOAD_MOSS": {
+      "label": "MOSS-Image / Kromoss",
+      "description": "Set true to download MOSS SFT INT8, Kromoss INT8, the Qwen3.5-9B W4A8 text encoder, Flux 2 small VAE and 8-step LoRA, and install the MOSS Image workflow. The KROMOSS toggle selects the sampling path. Requires ComfyUI 0.42.1 or newer; no Hugging Face access approval is needed."
+    },
+    "download_qwen_21": {
+      "label": "Qwen Image 2.1",
+      "description": "Text-to-image generation and image editing. Change to true to download its models and install both workflows."
+    },
+    "DOWNLOAD_QWEN_IMAGE": {
+      "label": "Qwen Image 2512",
+      "description": "Image generation."
+    },
+    "DOWNLOAD_QWEN_IMAGE_EDIT": {
+      "label": "Qwen Image Edit 2511",
+      "description": "Image editing and camera angles."
+    },
+    "DOWNLOAD_Z_IMAGE": {
+      "label": "Z-Image Turbo",
+      "description": "Image generation and upscaling."
+    },
+    "download_boogu": {
+      "label": "Boogu",
+      "description": "Base, Edit and Turbo models."
+    },
+    "download_krea2": {
+      "label": "Krea 2",
+      "description": "RAW, Turbo and identity-edit LoRA downloads with two generation workflows."
+    },
+    "DOWNLOAD_KLEIN3": {
+      "label": "FLUX.3 Klein",
+      "description": "Set true to download the Klein 3 models and install its two bundled workflows. Requires HF_TOKEN and model access. A failed token or access check logs an error and skips only Klein 3; template setup continues."
+    },
+    "QWEN_IMAGE_PRECISION": {
+      "description": "Use bf16 or fp8 for Qwen Image 2512 generation. This does not change Qwen Image Edit or Qwen Image 2.1. Copied workflows use the selected files."
+    },
+    "BOOGU_PRECISION": {
+      "description": "Use bf16 or fp8 for the Boogu models, independently of Qwen. Copied workflows use the selected files."
+    },
+    "download_ideogram46": {
+      "label": "Ideogram 4.6",
+      "description": "Set true to download Ideogram 4.6 dev (INT8 model, text encoder, Magic Prompt LoRA and VAE, about 20 GB) and install its two workflows. Requires HF_TOKEN from an account that accepted the license. Without access, setup skips only Ideogram 4.6 and leaves where_is_ideogram.json in the workflows folder with the steps; template setup continues."
+    }
+  },
+  "hidden": [
+    "influencer_maxxing"
+  ],
+  "extraEnvironment": [
+    {
+      "title": "CivitAI downloads",
+      "variables": [
+        {
+          "name": "CIVITAI_TOKEN",
+          "defaultValue": "empty",
+          "description": "Your CivitAI API token. Add it if you want to download your own LoRAs or checkpoints."
+        },
+        {
+          "name": "CIVITAI_LORAS",
+          "defaultValue": "empty",
+          "description": "Comma-separated LoRA model-version IDs to download into models/loras. Replace any replace_with_ids placeholder with your IDs."
+        },
+        {
+          "name": "CIVITAI_CHECKPOINTS",
+          "defaultValue": "empty",
+          "description": "Comma-separated checkpoint model-version IDs to download into models/checkpoints. Leave empty if you do not need any."
+        }
+      ]
+    },
+    {
+      "title": "Model access",
+      "variables": [
+        {
+          "name": "HF_TOKEN",
+          "defaultValue": "empty",
+          "description": "Required for Klein 3; optional for other model families. Use a Hugging Face read token from the account that accepted the model license and obtained access. Fine-grained tokens must allow reading black-forest-labs/flux-3-image-klein-comfy. A token alone does not grant model access."
+        },
+        {
+          "name": "GITHUB_PAT",
+          "defaultValue": "empty",
+          "description": "Access token for the extra node packs used by purchased workflows. Not needed for the free workflows included in this template."
+        }
+      ]
+    }
+  ]
+}
