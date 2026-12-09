@@ -1088,9 +1088,9 @@
     },
     {
       "id": "ideogram-4-6-text-to-image",
-      "file": "workflows/Ideogram 4.6/image_ideogram_4_6_text_to_image.json",
+      "file": "workflows/Ideogram 4.6/Ideogram 4.6 - Text to Image.json",
       "title": "Ideogram 4.6 Text to Image",
-      "description": "Official Comfy-Org Ideogram 4.6 dev INT8 text-to-image workflow with optional Magic Prompt expansion.",
+      "description": "Ideogram 4.6 dev text-to-image ComfyUI workflow with optional Magic Prompt rewriting and a LoRA loader.",
       "model": "Ideogram 4.6",
       "output": "Image",
       "tags": [
@@ -1109,18 +1109,29 @@
       ],
       "outputs": [
         "Image"
+      ],
+      "settings": [
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Steps",
+          "value": "12"
+        }
       ]
     },
     {
       "id": "ideogram-4-6-image-edit",
-      "file": "workflows/Ideogram 4.6/image_ideogram_4_6_image_edit.json",
+      "file": "workflows/Ideogram 4.6/Ideogram 4.6 - Image Edit.json",
       "title": "Ideogram 4.6 Image Edit",
-      "description": "Official Comfy-Org Ideogram 4.6 dev INT8 image-edit workflow with optional Magic Prompt expansion.",
+      "description": "Ideogram 4.6 dev image-edit ComfyUI workflow: edit one image with up to 10 reference images, optional Magic Prompt rewriting and a LoRA loader.",
       "model": "Ideogram 4.6",
       "output": "Image",
       "tags": [
         "Ideogram 4.6",
-        "image-edit",
+        "image-editing",
+        "reference",
         "ComfyUI"
       ],
       "status": "published",
@@ -1135,6 +1146,16 @@
       ],
       "outputs": [
         "Image"
+      ],
+      "settings": [
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Steps",
+          "value": "12"
+        }
       ]
     }
   ]

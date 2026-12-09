@@ -202,7 +202,7 @@ echo SETUP_CONTINUED
         self.assertNotIn("ideogram_4.6_bf16", queue)
         self.assertNotIn("qwen3vl_8b_bf16", queue)
         self.assertEqual(sorted(p.name for p in (self.wf / "Ideogram 4.6").glob("*.json")),
-                         ["image_ideogram_4_6_image_edit.json", "image_ideogram_4_6_text_to_image.json"])
+                         ["Ideogram 4.6 - Image Edit.json", "Ideogram 4.6 - Text to Image.json"])
         self.assertFalse(self.note().exists())
 
 
