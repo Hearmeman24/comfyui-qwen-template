@@ -81,7 +81,11 @@
         "h3_character_swap_v1.5.safetensors",
         "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
         "taeh3.safetensors",
-        "minimax_h3_open_regenerate_2k_refiner_rank_384_bf16.safetensors"
+        "minimax_h3_open_regenerate_2k_refiner_rank_384_bf16.safetensors",
+        "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "qwen3.5_9b_w4a8_gptq.safetensors",
+        "ostris_h3_image_vae_fp16.safetensors",
+        "H3_Image_Fidelity_E10.safetensors"
       ]
     },
     "DOWNLOAD_KLEIN3": {
