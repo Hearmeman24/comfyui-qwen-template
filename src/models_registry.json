@@ -263,5 +263,20 @@
     "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/main/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
     "subdir": "loras",
     "gated": true
+  },
+  "minimax_h3_image_pruned_int8_convrot.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors",
+    "subdir": "diffusion_models",
+    "min_size_mb": 19000
+  },
+  "ostris_h3_image_vae_fp16.safetensors": {
+    "url": "https://huggingface.co/ostris/ostris_h3_image_vae/resolve/main/ostris_h3_image_vae_fp16.safetensors",
+    "subdir": "vae",
+    "min_size_mb": 1000
+  },
+  "H3_Image_Fidelity_E10.safetensors": {
+    "url": "https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/resolve/main/H3_Image_Fidelity_E10.safetensors",
+    "subdir": "loras",
+    "min_size_mb": 100
   }
 }

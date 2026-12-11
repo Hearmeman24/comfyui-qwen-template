@@ -32,6 +32,11 @@ MODELS = {
     "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors": "latent_upscale_models",
     "taeh3.safetensors": "vae_approx",
     "minimax_h3_open_regenerate_2k_refiner_rank_384_bf16.safetensors": "loras",
+    # InfluencerMaxxing Carousel v2 (MiniMax H3 Image)
+    "minimax_h3_image_pruned_int8_convrot.safetensors": "diffusion_models",
+    "qwen3.5_9b_w4a8_gptq.safetensors": "text_encoders",
+    "ostris_h3_image_vae_fp16.safetensors": "vae",
+    "H3_Image_Fidelity_E10.safetensors": "loras",
 }
 NODE_URLS = {
     "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler.git",
