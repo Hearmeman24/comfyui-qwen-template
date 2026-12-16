@@ -4,6 +4,11 @@ Created by HearmemanAI. Something not working, or a question about a workflow? A
 help-and-support on [my Discord](https://discord.gg/ZVWVhT43GW). That is the only place I do
 support, and it is also where new releases are announced.
 
+For full workflow descriptions and required models, refer to the
+[Qwen Image RunPod template page](https://hearmemanai.com/runpod-templates/qwen/) on
+hearmemanai.com. Direct links to the workflow pages are under
+[Workflows on hearmemanai.com](#workflows-on-hearmemanaicom) below.
+
 Six image model families on one pod, each behind its own flag, so you only download the ones you
 want.
 
@@ -106,6 +111,56 @@ optional LoRAs in Power LoRA Loader (rgthree), already included in the image. Kr
 8-step DMD LoRA before your optional LoRAs; MOSS SFT does not. Leave Power LoRA Loader empty
 for generation without extra LoRAs. Workflow instructions use Markdown Note nodes.
 
+## Workflows on hearmemanai.com
+
+These workflows each have a page on hearmemanai.com with a preview, recommended settings and the
+models they need. The two Flux Klein 3 workflows are Comfy-Org's official templates and have no
+page there.
+
+**Qwen Image 2512**
+
+- [Qwen Image 2512 · detail pass](https://hearmemanai.com/comfyui-workflows/qwen-image-2512-detail-pass/)
+- [Qwen Image 2512 · classic](https://hearmemanai.com/comfyui-workflows/qwen-image-2512-classic/)
+- [Qwen Image 2512 + PiD](https://hearmemanai.com/comfyui-workflows/qwen-image-pid/)
+- [Qwen Image 2512](https://hearmemanai.com/comfyui-workflows/qwen-image-2512/)
+
+**Qwen Image 2.1**
+
+- [Qwen Image 2.1 text to image](https://hearmemanai.com/comfyui-workflows/qwen-image-2-1/)
+- [Qwen Image 2.1 reference editing](https://hearmemanai.com/comfyui-workflows/qwen-image-2-1-reference/)
+
+**Qwen Image Edit**
+
+- [Qwen Image Edit 2511](https://hearmemanai.com/comfyui-workflows/qwen-image-edit-2511/)
+- [Qwen reference to dataset](https://hearmemanai.com/comfyui-workflows/qwen-reference-to-dataset/)
+- [Qwen multiple angles](https://hearmemanai.com/comfyui-workflows/qwen-multiple-angles/)
+
+**Z-Image**
+
+- [Z Image Turbo + upscale](https://hearmemanai.com/comfyui-workflows/z-image-turbo-upscale/)
+- [Z Image Turbo](https://hearmemanai.com/comfyui-workflows/z-image-turbo/)
+- [Z Image Turbo + PiD](https://hearmemanai.com/comfyui-workflows/z-image-turbo-pid/)
+
+**Boogu**
+
+- [Boogu Base](https://hearmemanai.com/comfyui-workflows/boogu-base-text-to-image/)
+- [Boogu Edit](https://hearmemanai.com/comfyui-workflows/boogu-image-edit/)
+- [Boogu Turbo](https://hearmemanai.com/comfyui-workflows/boogu-turbo-text-to-image/)
+
+**Krea 2**
+
+- [Krea 2 Turbo + PiD](https://hearmemanai.com/comfyui-workflows/krea-2-turbo-pid/)
+- [Krea 2 Turbo](https://hearmemanai.com/comfyui-workflows/krea-2-turbo-base/)
+
+**MOSS Image**
+
+- [MOSS Image](https://hearmemanai.com/comfyui-workflows/moss-image-text-to-image/)
+
+**Ideogram 4.6**
+
+- [Ideogram 4.6 Text to Image](https://hearmemanai.com/comfyui-workflows/ideogram-4-6-text-to-image/)
+- [Ideogram 4.6 Image Edit](https://hearmemanai.com/comfyui-workflows/ideogram-4-6-image-edit/)
+
 ## Once it is up
 
 Click Connect, then open port 8188 for ComfyUI or port 8888 for JupyterLab. The boot log is at
@@ -117,3 +172,5 @@ place to read than this page. The pod also writes three notes into the top of th
 first boot: Welcome, Adding Models, and Troubleshooting.
 
 [My other templates](https://docs.google.com/spreadsheets/d/1NfbfZLzE9GIAD5B_y6xjK1IdW95c14oS1JuIG9QihL8/edit)
+
+[All HearmemanAI RunPod templates](https://hearmemanai.com/runpod-templates/)
