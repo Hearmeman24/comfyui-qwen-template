@@ -4,8 +4,9 @@ Created by HearmemanAI. Something not working, or a question about a workflow? A
 help-and-support on [my Discord](https://discord.gg/ZVWVhT43GW). That is the only place I do
 support, and it is also where new releases are announced.
 
-For full workflow descriptions and required models, refer to the [Qwen Image RunPod template page](https://hearmemanai.com/runpod-templates/qwen/) on
-hearmemanai.com. Direct links to every workflow are under
+For full workflow descriptions and required models, refer to the
+[Qwen Image RunPod template page](https://hearmemanai.com/runpod-templates/qwen/) on
+hearmemanai.com. Direct links to the workflow pages are under
 [Workflows on hearmemanai.com](#workflows-on-hearmemanaicom) below.
 
 Six image model families on one pod, each behind its own flag, so you only download the ones you
@@ -112,7 +113,9 @@ for generation without extra LoRAs. Workflow instructions use Markdown Note node
 
 ## Workflows on hearmemanai.com
 
-Each workflow has its own page on hearmemanai.com with a preview, recommended settings and the models it needs.
+These workflows each have a page on hearmemanai.com with a preview, recommended settings and the
+models they need. The two Flux Klein 3 workflows are Comfy-Org's official templates and have no
+page there.
 
 **Qwen Image 2512**
 
