@@ -45,6 +45,10 @@ NODE_URLS = {
     "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git",
     "https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler.git",
     "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes.git",
+    # Image workflows: SimpleMathSlider+ and easy textIndexSwitch. This image bakes
+    # both, but the All-in-One app installs only what this flag lists.
+    "https://github.com/cubiq/ComfyUI_essentials.git",
+    "https://github.com/yolain/ComfyUI-Easy-Use.git",
 }
 
 
