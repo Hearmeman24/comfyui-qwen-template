@@ -1157,6 +1157,96 @@
           "value": "12"
         }
       ]
+    },
+    {
+      "id": "ming-image-0-2-text-to-image",
+      "file": "workflows/Ming Image/Ming Image 0.2 - Text to Image.json",
+      "title": "Ming Image 0.2 Text to Image",
+      "description": "Ming Image 0.2 Design text-to-image ComfyUI workflow for posters, covers and layouts with readable text, with optional Magic Prompt rewriting and a LoRA loader.",
+      "model": "Ming Image 0.2",
+      "output": "Image",
+      "tags": [
+        "Ming Image",
+        "text-to-image",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-22T00:00:00Z",
+      "notes": [
+        "Enable DOWNLOAD_MING. Public weights, no Hugging Face token needed. Requires ComfyUI v0.48.0 or newer."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Text"
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "body": "Ming Image 0.2 Design makes posters, magazine covers, UI screens and other images where the text has to be readable.\n\n### How to use it\n1. Write your prompt. Describe the layout from top to bottom and put any text you want in the image in quotes.\n2. Pick an aspect ratio and size. The default is 2048 x 2048.\n3. Turn on Magic Prompt to have Qwen3.8 27B rewrite your prompt as a detailed layout. The rewritten prompt is shown in the workflow.\n4. Run it.\n\nCheck the text in every image. Small text sometimes comes out misspelled or repeated, and a new seed usually fixes it.",
+      "settings": [
+        {
+          "label": "Sampler",
+          "value": "euler"
+        },
+        {
+          "label": "Steps",
+          "value": "12"
+        },
+        {
+          "label": "Scheduler",
+          "value": "simple"
+        },
+        {
+          "label": "Size",
+          "value": "2048 x 2048"
+        }
+      ]
+    },
+    {
+      "id": "ming-image-0-2-image-edit",
+      "file": "workflows/Ming Image/Ming Image 0.2 - Image Edit.json",
+      "title": "Ming Image 0.2 Image Edit",
+      "description": "Ming Image 0.2 Design image-edit ComfyUI workflow: describe a change to one image, with up to 8 references and a LoRA loader.",
+      "model": "Ming Image 0.2",
+      "output": "Image",
+      "tags": [
+        "Ming Image",
+        "image-editing",
+        "reference",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-22T00:00:00Z",
+      "notes": [
+        "Enable DOWNLOAD_MING. Public weights, no Hugging Face token needed. Requires ComfyUI v0.48.0 or newer."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Text",
+        "Image"
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "body": "Edit an image by describing the change. Text, faces and layout you don't mention mostly stay as they were.\n\n### How to use it\n1. Add the image you want to edit as reference 1.\n2. Add up to 7 more references if you need them, and call them image 2, image 3 and so on in the prompt.\n3. Describe the change, and say what should stay the same.\n4. Run it. The result keeps the shape of reference 1. If you pick a custom size, reference 1 is cropped to fit.\n\nExtra references are stretched to the shape of reference 1, so use images with the same aspect ratio.",
+      "settings": [
+        {
+          "label": "Sampler",
+          "value": "LCM"
+        },
+        {
+          "label": "Steps",
+          "value": "12"
+        },
+        {
+          "label": "Scheduler",
+          "value": "simple"
+        },
+        {
+          "label": "Megapixels",
+          "value": "4"
+        }
+      ]
     }
   ]
 }
