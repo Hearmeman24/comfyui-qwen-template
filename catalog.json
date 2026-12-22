@@ -1228,7 +1228,7 @@
       "outputs": [
         "Image"
       ],
-      "body": "Edit an image by describing the change. Text, faces and layout you don't mention mostly stay as they were.\n\n### How to use it\n1. Add the image you want to edit as reference 1.\n2. Add up to 7 more references if you need them, and call them image 2, image 3 and so on in the prompt.\n3. Describe the change, and say what should stay the same.\n4. Run it. The result keeps the shape of reference 1. If you pick a custom size, reference 1 is cropped to fit.\n\nExtra references are stretched to the shape of reference 1, so use images with the same aspect ratio.",
+      "body": "Edit an image by describing the change. Text, faces and layout you don't mention mostly stay as they were.\n\n### How to use it\n1. Add the image you want to edit as reference 1.\n2. Add up to 7 more references if you need them, and call them image 2, image 3 and so on in the prompt.\n3. Describe the change, and say what should stay the same.\n4. Run it. The result keeps the shape of reference 1. If you pick a custom size, reference 1 is cropped to fit.\n\nExtra references can be any shape. The workflow pads them with white to match reference 1.",
       "settings": [
         {
           "label": "Sampler",

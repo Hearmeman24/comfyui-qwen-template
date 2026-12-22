@@ -1,8 +1,8 @@
 {
   "id": "80ef8737-8d64-4784-bbef-3aef2905e9ab",
   "revision": 0,
-  "last_node_id": 28,
-  "last_link_id": 71,
+  "last_node_id": 29,
+  "last_link_id": 79,
   "nodes": [
     {
       "id": 1,
@@ -1868,8 +1868,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 6,
-          "lastNodeId": 28,
-          "lastLinkId": 71,
+          "lastNodeId": 29,
+          "lastLinkId": 79,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -1878,7 +1878,7 @@
         "inputNode": {
           "id": -10,
           "bounding": [
-            5280,
+            4920,
             1500,
             128,
             348
@@ -2164,56 +2164,56 @@
                 "name": "images.image_1",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 47
+                "link": 72
               },
               {
                 "localized_name": "image_2",
                 "name": "images.image_2",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 17
+                "link": 73
               },
               {
                 "localized_name": "image_3",
                 "name": "images.image_3",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 18
+                "link": 74
               },
               {
                 "localized_name": "image_4",
                 "name": "images.image_4",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 19
+                "link": 75
               },
               {
                 "localized_name": "image_5",
                 "name": "images.image_5",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 20
+                "link": 76
               },
               {
                 "localized_name": "image_6",
                 "name": "images.image_6",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 21
+                "link": 77
               },
               {
                 "localized_name": "image_7",
                 "name": "images.image_7",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 22
+                "link": 78
               },
               {
                 "localized_name": "image_8",
                 "name": "images.image_8",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": 23
+                "link": 79
               },
               {
                 "localized_name": "vae",
@@ -2797,6 +2797,157 @@
               "s_noise_end": 1,
               "noise_clip_std": 0
             }
+          },
+          {
+            "id": 29,
+            "type": "MatchReferenceShapes",
+            "pos": [
+              5240,
+              1500
+            ],
+            "size": [
+              260,
+              226
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "properties": {
+              "Node name for S&R": "MatchReferenceShapes",
+              "cnr_id": "comfyui-qwenimagerefpack",
+              "ver": "0.2.0"
+            },
+            "inputs": [
+              {
+                "name": "image_1",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 47
+              },
+              {
+                "name": "image_2",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 17
+              },
+              {
+                "name": "image_3",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 18
+              },
+              {
+                "name": "image_4",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 19
+              },
+              {
+                "name": "image_5",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 20
+              },
+              {
+                "name": "image_6",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 21
+              },
+              {
+                "name": "image_7",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 22
+              },
+              {
+                "name": "image_8",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": 23
+              },
+              {
+                "name": "image_9",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": null
+              },
+              {
+                "name": "image_10",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "name": "image_1",
+                "type": "IMAGE",
+                "links": [
+                  72
+                ]
+              },
+              {
+                "name": "image_2",
+                "type": "IMAGE",
+                "links": [
+                  73
+                ]
+              },
+              {
+                "name": "image_3",
+                "type": "IMAGE",
+                "links": [
+                  74
+                ]
+              },
+              {
+                "name": "image_4",
+                "type": "IMAGE",
+                "links": [
+                  75
+                ]
+              },
+              {
+                "name": "image_5",
+                "type": "IMAGE",
+                "links": [
+                  76
+                ]
+              },
+              {
+                "name": "image_6",
+                "type": "IMAGE",
+                "links": [
+                  77
+                ]
+              },
+              {
+                "name": "image_7",
+                "type": "IMAGE",
+                "links": [
+                  78
+                ]
+              },
+              {
+                "name": "image_8",
+                "type": "IMAGE",
+                "links": [
+                  79
+                ]
+              },
+              {
+                "name": "image_9",
+                "type": "IMAGE",
+                "links": null
+              },
+              {
+                "name": "image_10",
+                "type": "IMAGE",
+                "links": null
+              }
+            ],
+            "title": "Match Reference Shapes"
           }
         ],
         "groups": [],
@@ -2901,64 +3052,64 @@
             "id": 47,
             "origin_id": -10,
             "origin_slot": 1,
-            "target_id": 15,
-            "target_slot": 3,
+            "target_id": 29,
+            "target_slot": 0,
             "type": "IMAGE"
           },
           {
             "id": 17,
             "origin_id": -10,
             "origin_slot": 2,
-            "target_id": 15,
-            "target_slot": 4,
+            "target_id": 29,
+            "target_slot": 1,
             "type": "IMAGE"
           },
           {
             "id": 18,
             "origin_id": -10,
             "origin_slot": 3,
-            "target_id": 15,
-            "target_slot": 5,
+            "target_id": 29,
+            "target_slot": 2,
             "type": "IMAGE"
           },
           {
             "id": 19,
             "origin_id": -10,
             "origin_slot": 4,
-            "target_id": 15,
-            "target_slot": 6,
+            "target_id": 29,
+            "target_slot": 3,
             "type": "IMAGE"
           },
           {
             "id": 20,
             "origin_id": -10,
             "origin_slot": 5,
-            "target_id": 15,
-            "target_slot": 7,
+            "target_id": 29,
+            "target_slot": 4,
             "type": "IMAGE"
           },
           {
             "id": 21,
             "origin_id": -10,
             "origin_slot": 6,
-            "target_id": 15,
-            "target_slot": 8,
+            "target_id": 29,
+            "target_slot": 5,
             "type": "IMAGE"
           },
           {
             "id": 22,
             "origin_id": -10,
             "origin_slot": 7,
-            "target_id": 15,
-            "target_slot": 9,
+            "target_id": 29,
+            "target_slot": 6,
             "type": "IMAGE"
           },
           {
             "id": 23,
             "origin_id": -10,
             "origin_slot": 8,
-            "target_id": 15,
-            "target_slot": 10,
+            "target_id": 29,
+            "target_slot": 7,
             "type": "IMAGE"
           },
           {
@@ -3032,6 +3183,70 @@
             "target_id": 19,
             "target_slot": 0,
             "type": "INT"
+          },
+          {
+            "id": 72,
+            "origin_id": 29,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 3,
+            "type": "IMAGE"
+          },
+          {
+            "id": 73,
+            "origin_id": 29,
+            "origin_slot": 1,
+            "target_id": 15,
+            "target_slot": 4,
+            "type": "IMAGE"
+          },
+          {
+            "id": 74,
+            "origin_id": 29,
+            "origin_slot": 2,
+            "target_id": 15,
+            "target_slot": 5,
+            "type": "IMAGE"
+          },
+          {
+            "id": 75,
+            "origin_id": 29,
+            "origin_slot": 3,
+            "target_id": 15,
+            "target_slot": 6,
+            "type": "IMAGE"
+          },
+          {
+            "id": 76,
+            "origin_id": 29,
+            "origin_slot": 4,
+            "target_id": 15,
+            "target_slot": 7,
+            "type": "IMAGE"
+          },
+          {
+            "id": 77,
+            "origin_id": 29,
+            "origin_slot": 5,
+            "target_id": 15,
+            "target_slot": 8,
+            "type": "IMAGE"
+          },
+          {
+            "id": 78,
+            "origin_id": 29,
+            "origin_slot": 6,
+            "target_id": 15,
+            "target_slot": 9,
+            "type": "IMAGE"
+          },
+          {
+            "id": 79,
+            "origin_id": 29,
+            "origin_slot": 7,
+            "target_id": 15,
+            "target_slot": 10,
+            "type": "IMAGE"
           }
         ],
         "extra": {}
