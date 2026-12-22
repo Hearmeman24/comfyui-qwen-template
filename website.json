@@ -45,6 +45,11 @@
       "folder": "Ideogram 4.6",
       "label": "Ideogram 4.6",
       "description": "INT8 text-to-image and image editing with up to 10 references. Requires a Hugging Face token and approved model access."
+    },
+    {
+      "folder": "Ming Image",
+      "label": "Ming Image 0.2",
+      "description": "INT8 text-to-image and image editing for posters, covers and layouts with readable text."
     }
   ],
   "environment": {
@@ -89,6 +94,10 @@
     "download_ideogram46": {
       "label": "Ideogram 4.6",
       "description": "Set true to download Ideogram 4.6 dev (INT8 model, text encoder, Magic Prompt LoRA and VAE, about 20 GB) and install its two workflows. Requires HF_TOKEN from an account that accepted the license. Without access, setup skips only Ideogram 4.6 and leaves where_is_ideogram.json in the workflows folder with the steps; template setup continues."
+    },
+    "DOWNLOAD_MING": {
+      "label": "Ming Image 0.2",
+      "description": "Set true to download Ming Image 0.2 Design (INT8 model, text encoder, VAE and the Qwen3.8 27B Magic Prompt model, about 43 GB) and install its two workflows. No Hugging Face access approval is needed. Requires ComfyUI 0.48.0 or newer."
     }
   },
   "hidden": [

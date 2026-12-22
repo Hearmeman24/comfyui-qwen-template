@@ -278,5 +278,21 @@
     "url": "https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/resolve/main/H3_Image_Fidelity_E10.safetensors",
     "subdir": "loras",
     "min_size_mb": 100
+  },
+  "ming_image_0.2_design_int8_convrot.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors",
+    "subdir": "diffusion_models"
+  },
+  "ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors",
+    "subdir": "text_encoders"
+  },
+  "ming_image_vae_bf16.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/vae/ming_image_vae_bf16.safetensors",
+    "subdir": "vae"
+  },
+  "qwen3.8_27b_w4a8.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/Qwen3.8-27B/resolve/main/text_encoders/qwen3.8_27b_w4a8.safetensors",
+    "subdir": "text_encoders"
   }
 }

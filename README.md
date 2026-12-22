@@ -50,6 +50,7 @@ FYI: this template is built for CUDA 13.0 and above.
 | `download_krea2` | false | Krea-2, with its two workflows |
 | `DOWNLOAD_KLEIN3` | false | FLUX.3 Klein distilled INT8, with official Comfy-Org text-to-image and image-edit workflows. Requires `HF_TOKEN` and model access; failed preflight skips Klein 3 and continues setup. |
 | `DOWNLOAD_MOSS` | false | MOSS-Image SFT INT8 and Kromoss INT8, with the Qwen3.5-9B W4A8 text encoder, small Flux 2 VAE, Kromoss 8-step LoRA, and the MOSS Image workflow. Public weights; ComfyUI 0.42.1 loads them with built-in nodes. |
+| `DOWNLOAD_MING` | false | Ming Image 0.2 Design INT8, with text-to-image and image-edit workflows and the Qwen3.8 27B Magic Prompt model. About 43 GB. Public weights; needs ComfyUI 0.48.0 or newer. |
 | `QWEN_IMAGE_PRECISION` | bf16 | bf16 or fp8 for the Qwen-Image base model. Qwen-Image-Edit is not affected, it ships as a single build. |
 | `BOOGU_PRECISION` | bf16 | bf16 or fp8 for the Boogu models. Independent of the one above. |
 | `civitai_token` | empty | Your CivitAI API token |

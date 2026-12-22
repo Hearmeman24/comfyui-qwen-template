@@ -57,6 +57,13 @@ EXPECTED_WORKFLOW_COUNTS = {
     "download_krea2": 2,
     "DOWNLOAD_KLEIN3": 2,
     "DOWNLOAD_MOSS": 1,
+    "DOWNLOAD_MING": 2,
+}
+MING_MODELS = {
+    "ming_image_0.2_design_int8_convrot.safetensors",
+    "ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors",
+    "ming_image_vae_bf16.safetensors",
+    "qwen3.8_27b_w4a8.safetensors",
 }
 KLEIN3_MODELS = {
     "flux3-image-klein-int8-convrot.safetensors",
@@ -261,6 +268,8 @@ def main() -> int:
         expected_extras = {VAE_UTILS_MODEL}
         if flag == "DOWNLOAD_KLEIN3":
             expected_extras = KLEIN3_MODELS
+        if flag == "DOWNLOAD_MING":
+            expected_extras = MING_MODELS
         if flag == "DOWNLOAD_MOSS":
             expected_extras = MOSS_MODELS
             assert template["flags"][flag]["folders"] == ["MOSS Image"]
@@ -446,6 +455,8 @@ def main() -> int:
                 downloaded = {l.split("\t")[1].rsplit("/", 1)[1] for l in lines}
                 if flag == "DOWNLOAD_KLEIN3":
                     assert downloaded == KLEIN3_MODELS, (flag, downloaded)
+                elif flag == "DOWNLOAD_MING":
+                    assert downloaded == MING_MODELS, (flag, downloaded)
                 elif flag == "DOWNLOAD_MOSS":
                     models_root = tmp / f"models-combo-{slug}"
                     queued = {}
