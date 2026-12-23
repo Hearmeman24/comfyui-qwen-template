@@ -1029,12 +1029,11 @@
       "id": "moss-image-text-to-image",
       "file": "workflows/MOSS Image/MOSS_Image_Workflow.json",
       "title": "MOSS Image",
-      "description": "MOSS-Image SFT and Kromoss text-to-image with optional Power LoRAs and one toggle for the model and sampling path.",
+      "description": "MOSS-Image SFT text-to-image with a fast 8-step turbo path, a 25-step full path and optional Power LoRAs.",
       "model": "MOSS Image",
       "output": "Image",
       "tags": [
         "MOSS Image",
-        "Kromoss",
         "text-to-image",
         "ComfyUI"
       ],
@@ -1048,41 +1047,49 @@
         "Image"
       ],
       "notes": [
-        "Enable DOWNLOAD_MOSS. Public weights; requires ComfyUI 0.42.1 or newer and rgthree-comfy, included in the Image Generation template. KROMOSS selects MOSS SFT or Kromoss with its 8-step DMD LoRA. Optional Power LoRAs apply to the selected model."
+        "Enable DOWNLOAD_MOSS. Public weights; uses rgthree-comfy, included in the Image Generation template. FULL GENERATION switches between the 8-step turbo LoRA and 25 steps without it. MOSS_PRECISION picks int8 (default) or bf16 for the model and text encoder. Optional Power LoRAs apply to both paths."
       ],
-      "body": "MOSS Image is a text-to-image workflow for the MOSS-Image SFT checkpoint and the Kromoss fine-tune.\n\n**Great for:**\n- Prompted still images at 1024\n- Switching between a slower film-like pass and a fast 8-step pass\n\n### How it works\n1. Enable `DOWNLOAD_MOSS` and restart so the weights are on the pod.\n2. Edit the positive prompt and the image size. Width and height need to be multiples of 16.\n3. Leave KROMOSS off for MOSS SFT, or turn it on for Kromoss with the 8-step DMD LoRA.\n4. Optionally add compatible LoRAs in Power LoRA Loader, or leave it empty.\n5. Queue the graph. The toggle selects both the model and sampler; only the chosen path runs. Kromoss receives its DMD LoRA before any optional Power LoRAs.\n\nInstructions are shown in Markdown Note nodes. The Power LoRA Loader comes from rgthree-comfy, already included in the template.\n\n### Settings\nMOSS SFT uses 25 steps, CFG 2.5, er_sde, and simple. Kromoss uses 8 steps, CFG 1, euler, and simple, with the LoRA at strength 1.",
+      "body": "MOSS Image is a text-to-image workflow for the MOSS-Image SFT checkpoint.\n\n**Great for:**\n- Prompted still images in tall 1152 x 2048\n- Switching between a fast 8-step pass and a full 25-step pass\n\n### How it works\n1. Enable `DOWNLOAD_MOSS` and restart so the weights are on the pod. Set `MOSS_PRECISION=bf16` for the larger bf16 model and text encoder.\n2. Edit the positive prompt and the image size. Width and height need to be multiples of 16.\n3. Leave FULL GENERATION off for the 8-step turbo LoRA, or turn it on for 25 steps without it.\n4. Optionally add compatible LoRAs in Power LoRA Loader, or leave it empty.\n5. Queue the graph. Only the chosen path runs.\n\nInstructions are shown in Markdown Note nodes. The Power LoRA Loader comes from rgthree-comfy, already included in the template.\n\n### Settings\nTurbo uses 8 steps and CFG 1.7, with the OPD-priming LoRA at strength 0.65. Full generation uses 25 steps and CFG 3. Both use euler and beta, skip layers 22 and 24, and start with an empty negative prompt.",
       "settings": [
         {
           "label": "Resolution",
-          "value": "1024 x 1024"
+          "value": "1152 x 2048"
         },
         {
-          "label": "MOSS SFT sampler",
-          "value": "er_sde"
-        },
-        {
-          "label": "MOSS SFT steps",
-          "value": "25"
-        },
-        {
-          "label": "MOSS SFT CFG",
-          "value": "2.5"
-        },
-        {
-          "label": "Kromoss sampler",
+          "label": "Sampler",
           "value": "euler"
         },
         {
-          "label": "Kromoss steps",
+          "label": "Scheduler",
+          "value": "beta"
+        },
+        {
+          "label": "Turbo steps",
           "value": "8"
         },
         {
-          "label": "Kromoss CFG",
-          "value": "1"
+          "label": "Turbo CFG",
+          "value": "1.7"
         },
         {
-          "label": "Scheduler",
-          "value": "simple"
+          "label": "Turbo LoRA strength",
+          "value": "0.65"
+        },
+        {
+          "label": "Full steps",
+          "value": "25"
+        },
+        {
+          "label": "Full CFG",
+          "value": "3"
+        },
+        {
+          "label": "Skipped layers",
+          "value": "22, 24"
+        },
+        {
+          "label": "Negative prompt",
+          "value": "Empty"
         }
       ]
     },

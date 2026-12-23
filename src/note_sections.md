@@ -1,7 +1,7 @@
 ## What is in this template
 
 This template runs Qwen-Image (base + Edit), Z-Image Turbo, Boogu-Image,
-Krea-2, Flux Klein 3, and MOSS-Image with Kromoss on ComfyUI. Each family ships behind its own download flag, so a
+Krea-2, Flux Klein 3, and MOSS-Image on ComfyUI. Each family ships behind its own download flag, so a
 pod only downloads what you ask for.
 
 Every family is off by default. Set the matching flag to `true` on the
@@ -30,7 +30,8 @@ you deploy, or edit the variables on this pod and restart it.
 | BOOGU_PRECISION | bf16 | bf16 or fp8. Same idea as QWEN_IMAGE_PRECISION, scoped to Boogu only: the two switches are independent. |
 | download_krea2 | false | Krea-2: downloads the Turbo checkpoint, the raw base, both Krea-2 LoRAs and the text encoder, and copies the two Krea-2 workflows. |
 | DOWNLOAD_KLEIN3 | false | FLUX.3 Klein distilled INT8, with official text-to-image and image-edit workflows. Requires an explicit HF_TOKEN and gated model access. Failed preflight skips Klein 3 and continues setup. |
-| DOWNLOAD_MOSS | false | MOSS-Image SFT INT8 and Kromoss INT8: downloads the diffusion weights, Qwen3.5-9B W4A8 text encoder, small Flux 2 VAE, and 8-step LoRA, and copies the MOSS Image workflow. Public weights on ComfyUI 0.42.1. Leave KROMOSS off for SFT, or on for the 8-step path. |
+| DOWNLOAD_MOSS | false | MOSS-Image SFT: downloads the diffusion model, Qwen3.5-9B text encoder, FLUX.2 VAE and 8-step turbo LoRA, and copies the MOSS Image workflow. Public weights. Leave FULL GENERATION off for the turbo path, or on for 25 steps without the turbo LoRA. |
+| MOSS_PRECISION | int8 | int8 or bf16 for the MOSS SFT model and its text encoder. It repoints both files and rewrites the copied workflow, at boot. |
 | DOWNLOAD_MING | false | Ming Image 0.2 Design INT8, with text-to-image and image-edit workflows and the Qwen3.8 27B Magic Prompt model. About 43 GB. Public weights; needs ComfyUI 0.48.0 or newer. |
 | CIVITAI_LORAS | unset | Comma-separated CivitAI model version IDs to download into models/loras/. |
 | CIVITAI_CHECKPOINTS | unset | Comma-separated CivitAI model version IDs to download into models/checkpoints/. |
