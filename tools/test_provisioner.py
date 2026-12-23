@@ -5,7 +5,7 @@ combination and per precision profile.
 Drives the shared runtime's provisioner (comfyui-runtime/src/provisioner.py,
 pinned by pins.json) against this repo's REAL template.json,
 models_registry.json and workflows/. Unlike minimax (one swap group, one
-quant), qwen carries TWO independent swap groups on two independent envs
+quant), qwen carries THREE independent swap groups on three independent envs
 (QWEN_IMAGE_PRECISION driving DOWNLOAD_QWEN_IMAGE + DOWNLOAD_QWEN_IMAGE_EDIT,
 BOOGU_PRECISION driving download_boogu only), so the highest-risk gate here
 is that each group's rewrite stays scoped to its own flags and never leaks
@@ -71,42 +71,45 @@ KLEIN3_MODELS = {
     "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
     "flux2-vae.safetensors",
 }
-MOSS_MODELS = {
-    "moss_image_sft_int8_convrot.safetensors",
-    "qwen3.5_9b_w4a8_gptq.safetensors",
-    "flux2-vae_small.safetensors",
-    "kromoss_int8_convrot.safetensors",
-    "8-steps-dmd-lora.safetensors",
+MOSS_EXTRA_MODELS = {
+    "flux2-vae.safetensors",
+    "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors",
 }
-MOSS_DESTINATIONS = {
-    "diffusion_models/moss_image_sft_int8_convrot.safetensors",
-    "text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
-    "vae/flux2-vae_small.safetensors",
-    "diffusion_models/kromoss_int8_convrot.safetensors",
-    "loras/8-steps-dmd-lora.safetensors",
+MOSS_PROFILES = {
+    "int8": {
+        "sft": "moss_image_sft_int8_convrot.safetensors",
+        "text_encoder": "qwen3.5_9b_int8_convrot.safetensors",
+    },
+    "bf16": {
+        "sft": "moss_image_sft_bf16.safetensors",
+        "text_encoder": "qwen3.5_9b_bf16.safetensors",
+    },
 }
+MOSS_REPO = "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/"
 MOSS_URLS = {
-    "moss_image_sft_int8_convrot.safetensors": (
-        "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/"
-        "diffusion_models/moss_image_sft_int8_convrot.safetensors"
+    "flux2-vae.safetensors": (
+        "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/vae/flux2-vae.safetensors"
     ),
-    "qwen3.5_9b_w4a8_gptq.safetensors": (
-        "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/"
-        "text_encoders/qwen3.5_9b_w4a8_gptq.safetensors"
+    "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors": (
+        "https://huggingface.co/lodestones/Kromoss/resolve/main/experimental/"
+        "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors"
     ),
-    "flux2-vae_small.safetensors": (
-        "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/"
-        "vae/flux2-vae_small.safetensors"
-    ),
-    "kromoss_int8_convrot.safetensors": (
-        "https://huggingface.co/lodestones/Kromoss/resolve/main/"
-        "diffusion_models/kromoss_int8_convrot.safetensors"
-    ),
-    "8-steps-dmd-lora.safetensors": (
-        "https://huggingface.co/lodestones/Kromoss/resolve/main/"
-        "8-steps-dmd-lora.safetensors"
-    ),
+    **{p["sft"]: f"{MOSS_REPO}diffusion_models/{p['sft']}" for p in MOSS_PROFILES.values()},
+    **{p["text_encoder"]: f"{MOSS_REPO}text_encoders/{p['text_encoder']}"
+       for p in MOSS_PROFILES.values()},
 }
+
+
+def moss_destinations(profile: str) -> set:
+    files = MOSS_PROFILES[profile]
+    return {
+        f"diffusion_models/{files['sft']}",
+        f"text_encoders/{files['text_encoder']}",
+        "vae/flux2-vae.safetensors",
+        "loras/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors",
+    }
+
+
 KREA2_EXTRA_MODELS = [
     "krea2_raw_bf16.safetensors",
     "krea2_turbo_lora_rank_64_bf16.safetensors",
@@ -195,6 +198,7 @@ def base_env(**overrides) -> dict:
         env.pop(f, None)
     env.pop("QWEN_IMAGE_PRECISION", None)
     env.pop("BOOGU_PRECISION", None)
+    env.pop("MOSS_PRECISION", None)
     env.pop("DOWNLOAD_HMFEMME", None)
     env.update(overrides)
     return env
@@ -208,23 +212,29 @@ def main() -> int:
     registry = load_json(REPO / "src" / "models_registry.json", "registry")
 
     groups = template.get("swap_groups") or []
-    assert len(groups) == 2, f"expected exactly two swap groups, got {len(groups)}"
+    assert len(groups) == 3, f"expected exactly three swap groups, got {len(groups)}"
     by_env = {g["env"]: g for g in groups}
-    assert set(by_env) == {"QWEN_IMAGE_PRECISION", "BOOGU_PRECISION"}, by_env
+    assert set(by_env) == {"QWEN_IMAGE_PRECISION", "BOOGU_PRECISION", "MOSS_PRECISION"}, by_env
     qwen_group = by_env["QWEN_IMAGE_PRECISION"]
     boogu_group = by_env["BOOGU_PRECISION"]
     assert set(qwen_group["flags"]) == {"DOWNLOAD_QWEN_IMAGE"}, qwen_group
     assert boogu_group["flags"] == ["download_boogu"], boogu_group
+    moss_group = by_env["MOSS_PRECISION"]
+    assert moss_group["flags"] == ["DOWNLOAD_MOSS"], moss_group
+    assert moss_group["profiles"] == MOSS_PROFILES, moss_group
     for g in groups:
-        assert g["default"] == "bf16", g
+        assert g["default"] == ("int8" if g is moss_group else "bf16"), g
 
     all_managed = {f for g in groups for p in g["profiles"].values() for f in p.values()}
     qwen_managed = {f for p in qwen_group["profiles"].values() for f in p.values()}
     boogu_managed = {f for p in boogu_group["profiles"].values() for f in p.values()}
-    assert qwen_managed.isdisjoint(boogu_managed), "the two swap groups must not share a filename"
+    moss_managed = {f for p in moss_group["profiles"].values() for f in p.values()}
+    assert len(qwen_managed | boogu_managed | moss_managed) == (
+        len(qwen_managed) + len(boogu_managed) + len(moss_managed)
+    ), "the swap groups must not share a filename"
     for name in all_managed:
         assert name in registry, f"swap profile file missing from registry: {name}"
-    print(f"✅ two independent swap groups, {len(all_managed)} managed files total, no overlap")
+    print(f"✅ three independent swap groups, {len(all_managed)} managed files total, no overlap")
 
     assert "DOWNLOAD_HMFEMME" in (template.get("deprecated_flags") or {}), \
         "DOWNLOAD_HMFEMME must be retired via deprecated_flags, not deleted"
@@ -271,9 +281,9 @@ def main() -> int:
         if flag == "DOWNLOAD_MING":
             expected_extras = MING_MODELS
         if flag == "DOWNLOAD_MOSS":
-            expected_extras = MOSS_MODELS
+            expected_extras = MOSS_EXTRA_MODELS
             assert template["flags"][flag]["folders"] == ["MOSS Image"]
-            for dest in MOSS_DESTINATIONS:
+            for dest in moss_destinations("int8") | moss_destinations("bf16"):
                 subdir, name = dest.rsplit("/", 1)
                 assert registry[name]["url"] == MOSS_URLS[name], name
                 assert registry[name]["subdir"] == subdir, name
@@ -289,7 +299,7 @@ def main() -> int:
                 for value in node.get("widgets_values") or []:
                     if isinstance(value, str) and value.lower().endswith(exts):
                         referenced.add(Path(value).name)
-            assert referenced == MOSS_MODELS, sorted(referenced)
+            assert referenced == MOSS_EXTRA_MODELS | set(MOSS_PROFILES["int8"].values()), sorted(referenced)
             assert any(node.get("type") == "ComfySwitchNode" for node in moss_graph["nodes"])
             serialized = json.dumps(moss_graph).lower()
             assert "lazyswitchkj" not in serialized and "kjnodes" not in serialized
@@ -397,6 +407,21 @@ def main() -> int:
         )
         print("✅ all precision profiles consistent; garbage falls back to bf16 in both groups")
 
+        # --- Precision profiles: MOSS_PRECISION swaps the model and text encoder ---
+        for raw, key in ((None, "int8"), ("int8", "int8"), ("bf16", "bf16"), ("nope", "int8")):
+            dst = tmp / f"wf-moss-{raw}"
+            manifest = tmp / f"manifest-moss-{raw}.tsv"
+            models_root = tmp / f"models-moss-{raw}"
+            env = base_env(DOWNLOAD_MOSS="true", **({"MOSS_PRECISION": raw} if raw else {}))
+            proc = run_provisioner(REPO / "template.json", REPO / "src" / "models_registry.json",
+                                   env, dst, manifest, models_root)
+            assert proc.returncode == 0, f"moss/{raw}: exited {proc.returncode}\n{proc.stdout}"
+            got = {Path(l.split("\t")[1]).relative_to(models_root).as_posix()
+                   for l in manifest.read_text().splitlines() if l}
+            assert got == moss_destinations(key), (raw, got)
+            assert declared(dst, moss_managed, registry) == set(MOSS_PROFILES[key].values()), raw
+        print("✅ MOSS_PRECISION: int8 by default, bf16 swaps the model and text encoder")
+
         # --- DOWNLOAD_HMFEMME: retired, must enable and queue nothing ---
         dst = tmp / "wf-hmfemme"
         manifest = tmp / "manifest-hmfemme.tsv"
@@ -464,7 +489,7 @@ def main() -> int:
                         url, dest = line.split("\t")[:2]
                         rel = Path(dest).relative_to(models_root).as_posix()
                         queued[rel] = url
-                    assert set(queued) == MOSS_DESTINATIONS, (flag, set(queued))
+                    assert set(queued) == moss_destinations("int8"), (flag, set(queued))
                     for rel, url in queued.items():
                         assert url == MOSS_URLS[rel.rsplit("/", 1)[1]], (rel, url)
                 else:

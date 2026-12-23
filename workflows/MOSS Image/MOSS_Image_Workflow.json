@@ -1,8 +1,8 @@
 {
   "id": "8b06ba6c-0b24-4e9e-bf0b-f87c94b7f63c",
   "revision": 0,
-  "last_node_id": 18,
-  "last_link_id": 22,
+  "last_node_id": 22,
+  "last_link_id": 23,
   "nodes": [
     {
       "id": 1,
@@ -25,7 +25,8 @@
           "type": "MODEL",
           "slot_index": 0,
           "links": [
-            18
+            1,
+            19
           ]
         }
       ],
@@ -42,55 +43,18 @@
       "bgcolor": "#335"
     },
     {
-      "id": 2,
-      "type": "UNETLoader",
+      "id": 3,
+      "type": "CLIPLoader",
       "pos": [
         -960,
         365
       ],
       "size": [
         330,
-        100
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "MODEL",
-          "type": "MODEL",
-          "slot_index": 0,
-          "links": [
-            1
-          ]
-        }
-      ],
-      "title": "Diffusion Model \u2014 Kromoss",
-      "properties": {
-        "Node name for S&R": "UNETLoader",
-        "cnr_id": "comfy-core"
-      },
-      "widgets_values": [
-        "kromoss_int8_convrot.safetensors",
-        "default"
-      ],
-      "color": "#223",
-      "bgcolor": "#335"
-    },
-    {
-      "id": 3,
-      "type": "CLIPLoader",
-      "pos": [
-        -960,
-        565
-      ],
-      "size": [
-        330,
         110
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -109,7 +73,7 @@
         "cnr_id": "comfy-core"
       },
       "widgets_values": [
-        "qwen3.5_9b_w4a8_gptq.safetensors",
+        "qwen3.5_9b_int8_convrot.safetensors",
         "moss_image",
         "default"
       ],
@@ -121,14 +85,14 @@
       "type": "VAELoader",
       "pos": [
         -960,
-        805
+        575
       ],
       "size": [
         330,
         80
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -141,13 +105,13 @@
           ]
         }
       ],
-      "title": "VAE Loader \u2014 FLUX.2 Small",
+      "title": "VAE Loader \u2014 FLUX.2",
       "properties": {
         "Node name for S&R": "VAELoader",
         "cnr_id": "comfy-core"
       },
       "widgets_values": [
-        "flux2-vae_small.safetensors"
+        "flux2-vae.safetensors"
       ],
       "color": "#223",
       "bgcolor": "#335"
@@ -157,14 +121,14 @@
       "type": "LoraLoaderModelOnly",
       "pos": [
         -550,
-        365
+        165
       ],
       "size": [
         330,
         100
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
@@ -179,18 +143,18 @@
           "type": "MODEL",
           "slot_index": 0,
           "links": [
-            19
+            18
           ]
         }
       ],
-      "title": "Kromoss 8-Step DMD LoRA",
+      "title": "Turbo LoRA \u2014 OPD Priming 8-Step",
       "properties": {
         "Node name for S&R": "LoraLoaderModelOnly",
         "cnr_id": "comfy-core"
       },
       "widgets_values": [
-        "8-steps-dmd-lora.safetensors",
-        1.0
+        "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors",
+        0.65
       ],
       "color": "#323",
       "bgcolor": "#535"
@@ -207,7 +171,7 @@
         80
       ],
       "flags": {},
-      "order": 5,
+      "order": 4,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -221,7 +185,7 @@
           ]
         }
       ],
-      "title": "KROMOSS \u2014 OFF: SFT / ON: 8-Step",
+      "title": "FULL GENERATION \u2014 OFF: Turbo 8 Steps / ON: 25 Steps",
       "properties": {
         "Node name for S&R": "PrimitiveBoolean",
         "cnr_id": "comfy-core"
@@ -244,14 +208,14 @@
         210
       ],
       "flags": {},
-      "order": 6,
+      "order": 5,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "MOSS / Kromoss mode",
+      "title": "Turbo / Full mode",
       "properties": {},
       "widgets_values": [
-        "## Choose a sampling path\n\n- **KROMOSS off:** MOSS SFT, 25 steps.\n- **KROMOSS on:** Kromoss with its 8-step DMD LoRA.\n\nThe same toggle selects the model and sampler. Your optional Power LoRAs are applied to the selected model only."
+        "## Choose a sampling path\n\n- **FULL GENERATION off:** turbo LoRA at 0.65, 8 steps, CFG 1.7.\n- **FULL GENERATION on:** no turbo LoRA, 25 steps, CFG 3.\n\nBoth use MOSS SFT with Euler / Beta. Your optional Power LoRAs and skip-layer guidance apply to both."
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -268,7 +232,7 @@
         230
       ],
       "flags": {},
-      "order": 7,
+      "order": 11,
       "mode": 0,
       "inputs": [
         {
@@ -311,7 +275,7 @@
         145
       ],
       "flags": {},
-      "order": 8,
+      "order": 12,
       "mode": 0,
       "inputs": [
         {
@@ -337,7 +301,7 @@
         "cnr_id": "comfy-core"
       },
       "widgets_values": [
-        "nsfw, worst quality, bad anatomy, watermark, jpeg artifact"
+        ""
       ],
       "color": "#322",
       "bgcolor": "#533"
@@ -354,7 +318,7 @@
         110
       ],
       "flags": {},
-      "order": 9,
+      "order": 6,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -368,14 +332,14 @@
           ]
         }
       ],
-      "title": "Image Size \u2014 1024 \u00d7 1024",
+      "title": "Image Size \u2014 1152 \u00d7 2048",
       "properties": {
         "Node name for S&R": "EmptyFlux2LatentImage",
         "cnr_id": "comfy-core"
       },
       "widgets_values": [
-        1024,
-        1024,
+        1152,
+        2048,
         1
       ],
       "color": "#232",
@@ -393,7 +357,7 @@
         340
       ],
       "flags": {},
-      "order": 10,
+      "order": 13,
       "mode": 0,
       "inputs": [
         {
@@ -427,7 +391,7 @@
           ]
         }
       ],
-      "title": "MOSS SFT \u2014 25 Steps / Film-Like",
+      "title": "Turbo \u2014 8 Steps",
       "properties": {
         "Node name for S&R": "KSampler",
         "cnr_id": "comfy-core"
@@ -435,10 +399,10 @@
       "widgets_values": [
         1,
         "fixed",
-        25,
-        2.5,
-        "er_sde",
-        "simple",
+        8,
+        1.7,
+        "euler",
+        "beta",
         1.0
       ]
     },
@@ -454,7 +418,7 @@
         340
       ],
       "flags": {},
-      "order": 11,
+      "order": 14,
       "mode": 0,
       "inputs": [
         {
@@ -488,7 +452,7 @@
           ]
         }
       ],
-      "title": "Kromoss \u2014 8 Steps / Fast",
+      "title": "Full \u2014 25 Steps, No Turbo LoRA",
       "properties": {
         "Node name for S&R": "KSampler",
         "cnr_id": "comfy-core"
@@ -496,10 +460,10 @@
       "widgets_values": [
         1,
         "fixed",
-        8,
-        1.0,
+        25,
+        3.0,
         "euler",
-        "simple",
+        "beta",
         1.0
       ]
     },
@@ -515,7 +479,7 @@
         110
       ],
       "flags": {},
-      "order": 12,
+      "order": 15,
       "mode": 0,
       "inputs": [
         {
@@ -568,7 +532,7 @@
         80
       ],
       "flags": {},
-      "order": 13,
+      "order": 16,
       "mode": 0,
       "inputs": [
         {
@@ -611,7 +575,7 @@
         1080
       ],
       "flags": {},
-      "order": 14,
+      "order": 17,
       "mode": 0,
       "inputs": [
         {
@@ -649,14 +613,14 @@
         400
       ],
       "flags": {},
-      "order": 15,
+      "order": 7,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "title": "HearmemanAI \u2014 Workflow guide",
       "properties": {},
       "widgets_values": [
-        "# HearmemanAI | MOSS Image\n\n1. Edit the positive prompt and choose image size.\n2. Leave **KROMOSS off** for MOSS SFT, or turn it **on** for the 8-step Kromoss path.\n3. Optionally add compatible LoRAs in **Power LoRA Loader**. Leave it empty to use the base models. The Kromoss DMD LoRA is applied separately, before your LoRAs, only in Kromoss mode.\n4. Queue the workflow. Only the selected model and sampler run.\n\nDefault: **1024 \u00d7 1024**, batch 1. Width and height must be multiples of 16. Both samplers use seed 1, fixed; change the active sampler seed for a new variation.\n\nOutputs: `HearmemanAI/MOSS`. Requires ComfyUI **0.42.1 or newer** and **rgthree-comfy**, included in the Image Generation template.\n\nThe negative prompt is not a safety filter or guarantee."
+        "# HearmemanAI | MOSS Image\n\n1. Edit the positive prompt and choose image size.\n2. Leave **FULL GENERATION off** for the fast 8-step turbo path, or turn it **on** for 25 steps without the turbo LoRA.\n3. Optionally add compatible LoRAs in **Power LoRA Loader**. They apply to both paths. The turbo LoRA is separate: change its strength in **Turbo LoRA \u2014 OPD Priming 8-Step**.\n4. Queue the workflow. Only the selected path runs.\n\nDefault: **1152 \u00d7 2048**, batch 1. Width and height must be multiples of 16. Both samplers use seed 1, fixed; change the active sampler seed for a new variation.\n\n**Skip-Layer Guidance** skips layers 22 and 24 on the negative pass. It has no effect at CFG 1. The negative prompt is empty by default.\n\nOutputs: `HearmemanAI/MOSS`. Uses **rgthree-comfy**, included in the template."
       ],
       "color": "#233",
       "bgcolor": "#355"
@@ -666,14 +630,14 @@
       "type": "ComfySwitchNode",
       "pos": [
         -550,
-        535
+        335
       ],
       "size": [
         330,
         110
       ],
       "flags": {},
-      "order": 16,
+      "order": 8,
       "mode": 0,
       "inputs": [
         {
@@ -705,7 +669,7 @@
           ]
         }
       ],
-      "title": "Select Model \u2014 MOSS / Kromoss",
+      "title": "Select Model \u2014 Turbo / Full",
       "properties": {
         "Node name for S&R": "ComfySwitchNode",
         "cnr_id": "comfy-core"
@@ -719,14 +683,14 @@
       "type": "Power Lora Loader (rgthree)",
       "pos": [
         -550,
-        740
+        515
       ],
       "size": [
         330,
-        200
+        280
       ],
       "flags": {},
-      "order": 17,
+      "order": 9,
       "mode": 0,
       "inputs": [
         {
@@ -749,8 +713,7 @@
           "shape": 3,
           "type": "MODEL",
           "links": [
-            4,
-            8
+            23
           ]
         },
         {
@@ -787,12 +750,56 @@
         "\u2795 Add Lora": ""
       },
       "title": "Power LoRA Loader \u2014 Optional LoRAs"
+    },
+    {
+      "id": 22,
+      "type": "SkipLayerGuidanceDiTSimple",
+      "pos": [
+        -550,
+        880
+      ],
+      "size": [
+        330,
+        180
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4,
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Skip-Layer Guidance \u2014 22, 24",
+      "properties": {
+        "Node name for S&R": "SkipLayerGuidanceDiTSimple",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "",
+        "22,24",
+        0.0,
+        1.0
+      ]
     }
   ],
   "links": [
     [
       1,
-      2,
+      1,
       0,
       5,
       0,
@@ -816,7 +823,7 @@
     ],
     [
       4,
-      18,
+      22,
       0,
       11,
       0,
@@ -848,7 +855,7 @@
     ],
     [
       8,
-      18,
+      22,
       0,
       12,
       0,
@@ -928,7 +935,7 @@
     ],
     [
       18,
-      1,
+      5,
       0,
       17,
       0,
@@ -936,7 +943,7 @@
     ],
     [
       19,
-      5,
+      1,
       0,
       17,
       1,
@@ -965,6 +972,14 @@
       18,
       1,
       "CLIP"
+    ],
+    [
+      23,
+      18,
+      0,
+      22,
+      0,
+      "MODEL"
     ]
   ],
   "groups": [
@@ -996,7 +1011,7 @@
     },
     {
       "id": 3,
-      "title": "LoRA Loaders",
+      "title": "LoRAs & Layer Skip",
       "bounding": [
         -590,
         80,
@@ -1043,7 +1058,7 @@
         90
       ]
     },
-    "workflow_notes": "HearmemanAI MOSS Image text-to-image. KROMOSS OFF selects MOSS SFT; ON selects Kromoss + 8-step DMD LoRA. The built-in If/Else switch avoids executing the unselected model/sampler branch. Information panels use muted CLIPTextEncode nodes. Only static validation performed; no inference benchmark claimed.",
+    "workflow_notes": "HearmemanAI MOSS Image text-to-image on MOSS SFT. FULL GENERATION OFF uses the OPD-priming 8-step turbo LoRA; ON runs 25 steps without it. The built-in If/Else switches run only the selected path.",
     "frontendVersion": "1.55.18",
     "ue_links": [],
     "links_added_by_ue": []

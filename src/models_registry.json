@@ -174,20 +174,24 @@
     "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors",
     "subdir": "diffusion_models"
   },
+  "moss_image_sft_bf16.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_bf16.safetensors",
+    "subdir": "diffusion_models"
+  },
   "qwen3.5_9b_w4a8_gptq.safetensors": {
     "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
     "subdir": "text_encoders"
   },
-  "flux2-vae_small.safetensors": {
-    "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae_small.safetensors",
-    "subdir": "vae"
+  "qwen3.5_9b_int8_convrot.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+    "subdir": "text_encoders"
   },
-  "kromoss_int8_convrot.safetensors": {
-    "url": "https://huggingface.co/lodestones/Kromoss/resolve/main/diffusion_models/kromoss_int8_convrot.safetensors",
-    "subdir": "diffusion_models"
+  "qwen3.5_9b_bf16.safetensors": {
+    "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_bf16.safetensors",
+    "subdir": "text_encoders"
   },
-  "8-steps-dmd-lora.safetensors": {
-    "url": "https://huggingface.co/lodestones/Kromoss/resolve/main/8-steps-dmd-lora.safetensors",
+  "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors": {
+    "url": "https://huggingface.co/lodestones/Kromoss/resolve/main/experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors",
     "subdir": "loras"
   },
   "sam3.1_multiplex_fp16.safetensors": {

@@ -49,10 +49,11 @@ FYI: this template is built for CUDA 13.0 and above.
 | `download_boogu` | false | Boogu-Image, with its three workflows: base, edit and turbo |
 | `download_krea2` | false | Krea-2, with its two workflows |
 | `DOWNLOAD_KLEIN3` | false | FLUX.3 Klein distilled INT8, with official Comfy-Org text-to-image and image-edit workflows. Requires `HF_TOKEN` and model access; failed preflight skips Klein 3 and continues setup. |
-| `DOWNLOAD_MOSS` | false | MOSS-Image SFT INT8 and Kromoss INT8, with the Qwen3.5-9B W4A8 text encoder, small Flux 2 VAE, Kromoss 8-step LoRA, and the MOSS Image workflow. Public weights; ComfyUI 0.42.1 loads them with built-in nodes. |
+| `DOWNLOAD_MOSS` | false | MOSS-Image SFT with the Qwen3.5-9B text encoder, FLUX.2 VAE, 8-step turbo LoRA and the MOSS Image workflow. Public weights. |
 | `DOWNLOAD_MING` | false | Ming Image 0.2 Design INT8, with text-to-image and image-edit workflows and the Qwen3.8 27B Magic Prompt model. About 43 GB. Public weights; needs ComfyUI 0.48.0 or newer. |
 | `QWEN_IMAGE_PRECISION` | bf16 | bf16 or fp8 for the Qwen-Image base model. Qwen-Image-Edit is not affected, it ships as a single build. |
 | `BOOGU_PRECISION` | bf16 | bf16 or fp8 for the Boogu models. Independent of the one above. |
+| `MOSS_PRECISION` | int8 | int8 or bf16 for the MOSS SFT model and its text encoder. |
 | `civitai_token` | empty | Your CivitAI API token |
 | `CIVITAI_LORAS` | empty | Comma-separated CivitAI version IDs. They go to `models/loras`. |
 | `CIVITAI_CHECKPOINTS` | empty | Comma-separated CivitAI version IDs. They go to `models/checkpoints`. |
@@ -99,24 +100,29 @@ an older image lacks FLUX.3 support, Klein 3 is skipped with a clear error.
 The two bundled workflows are copied from Comfy-Org's official workflow templates. The image-edit
 example expects an input image; upload your own in its image loader before running.
 
-## MOSS-Image and Kromoss
+## MOSS-Image
 
-Set `DOWNLOAD_MOSS=true`. Setup then queues five public files through the same Hugging Face
+Set `DOWNLOAD_MOSS=true`. Setup then queues four public files through the same Hugging Face
 downloader as the other families:
 
-- `moss_image_sft_int8_convrot.safetensors` from Comfy-Org/MOSS-Image into `models/diffusion_models`
-- `qwen3.5_9b_w4a8_gptq.safetensors` from Comfy-Org/MOSS-Image into `models/text_encoders`
-- `flux2-vae_small.safetensors` from Comfy-Org/MOSS-Image into `models/vae`
-- `kromoss_int8_convrot.safetensors` from lodestones/Kromoss into `models/diffusion_models`
-- `8-steps-dmd-lora.safetensors` from lodestones/Kromoss into `models/loras`
+- MOSS SFT from Comfy-Org/MOSS-Image into `models/diffusion_models`
+- the Qwen3.5-9B text encoder from Comfy-Org/MOSS-Image into `models/text_encoders`
+- `flux2-vae.safetensors` into `models/vae`
+- `opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors` from lodestones/Kromoss into `models/loras`
 
-ComfyUI 0.42.1, the version pinned by this template, loads MOSS-Image with its built-in nodes.
+`MOSS_PRECISION` picks the model and text encoder together, and updates the copied workflow:
+
+| Value | Model | Text encoder | Both files |
+|---|---|---|---|
+| `int8` (default) | `moss_image_sft_int8_convrot.safetensors` | `qwen3.5_9b_int8_convrot.safetensors` | 15.2 GB |
+| `bf16` | `moss_image_sft_bf16.safetensors` | `qwen3.5_9b_bf16.safetensors` | 29.5 GB |
+
 `HF_TOKEN` stays optional for this flag and only raises the Hugging Face rate limit. The flag
-copies `workflows/MOSS Image/MOSS_Image_Workflow.json`. Leave KROMOSS off for the 25-step MOSS SFT
-pass, or turn it on for Kromoss with the 8-step LoRA. The toggle selects both the model and sampler, and only the selected path runs. Add compatible
-optional LoRAs in Power LoRA Loader (rgthree), already included in the image. Kromoss receives its
-8-step DMD LoRA before your optional LoRAs; MOSS SFT does not. Leave Power LoRA Loader empty
-for generation without extra LoRAs. Workflow instructions use Markdown Note nodes.
+copies `workflows/MOSS Image/MOSS_Image_Workflow.json`. Leave FULL GENERATION off for the turbo LoRA
+(strength 0.65, 8 steps, CFG 1.7), or turn it on for 25 steps at CFG 3 without it. Both use
+Euler / Beta and skip-layer guidance on layers 22 and 24, and only the selected path runs. Add
+compatible LoRAs in Power LoRA Loader (rgthree), already included in the image; they apply to both
+paths.
 
 ## Workflows on hearmemanai.com
 

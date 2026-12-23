@@ -36,7 +36,7 @@ class MossRoutingTests(unittest.TestCase):
         Re-evaluate off/on/off to catch a graph wired to a fixed mode.
         """
         for enabled in (False, True, False):
-            with self.subTest(kromoss=enabled):
+            with self.subTest(full=enabled):
                 calls, cache = [], {}
 
                 def evaluate(node_id, slot=0):
@@ -58,10 +58,13 @@ class MossRoutingTests(unittest.TestCase):
                             result = ((node["widgets_values"][0],),)
                         elif kind == "LoraLoaderModelOnly":
                             result = (input_value("model") + (node["widgets_values"][0],),)
+                        elif kind == "SkipLayerGuidanceDiTSimple":
+                            self.assertEqual(node["widgets_values"], ["", "22,24", 0.0, 1.0])
+                            result = (input_value("model") + ("slg",),)
                         elif kind == "Power Lora Loader (rgthree)":
                             result = (input_value("model") + ("user-lora",), input_value("clip"))
                         elif kind == "KSampler":
-                            result = ((input_value("model"), node["widgets_values"][2]),)
+                            result = ((input_value("model"), node["widgets_values"][2:6]),)
                             for name in ("positive", "negative", "latent_image"):
                                 input_value(name)
                         elif kind == "VAEDecode":
@@ -79,13 +82,11 @@ class MossRoutingTests(unittest.TestCase):
                     return cache[node_id][slot]
 
                 output = next(n for n in self.nodes.values() if n["type"] == "SaveImage")
-                models, steps = evaluate(output["id"])
-                expected = (
-                    ("kromoss_int8_convrot.safetensors", "8-steps-dmd-lora.safetensors", "user-lora")
-                    if enabled else ("moss_image_sft_int8_convrot.safetensors", "user-lora")
-                )
+                models, sampling = evaluate(output["id"])
+                turbo = () if enabled else ("opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors",)
+                expected = ("moss_image_sft_int8_convrot.safetensors", *turbo, "user-lora", "slg")
                 self.assertEqual(models, expected)
-                self.assertEqual(steps, 8 if enabled else 25)
+                self.assertEqual(sampling, [25, 3.0, "euler", "beta"] if enabled else [8, 1.7, "euler", "beta"])
                 self.assertEqual(calls.count("KSampler"), 1)
                 self.assertEqual(calls.count("UNETLoader"), 1)
                 self.assertEqual(calls.count("Power Lora Loader (rgthree)"), 1)

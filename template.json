@@ -106,11 +106,8 @@
         "MOSS Image"
       ],
       "extra_models": [
-        "moss_image_sft_int8_convrot.safetensors",
-        "qwen3.5_9b_w4a8_gptq.safetensors",
-        "flux2-vae_small.safetensors",
-        "kromoss_int8_convrot.safetensors",
-        "8-steps-dmd-lora.safetensors"
+        "flux2-vae.safetensors",
+        "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors"
       ]
     },
     "download_ideogram46": {
@@ -170,6 +167,23 @@
           "base": "boogu_image_base_fp8_scaled.safetensors",
           "edit": "boogu_image_edit_fp8_scaled.safetensors",
           "turbo": "boogu_image_turbo_fp8_scaled.safetensors"
+        }
+      }
+    },
+    {
+      "env": "MOSS_PRECISION",
+      "default": "int8",
+      "flags": [
+        "DOWNLOAD_MOSS"
+      ],
+      "profiles": {
+        "int8": {
+          "sft": "moss_image_sft_int8_convrot.safetensors",
+          "text_encoder": "qwen3.5_9b_int8_convrot.safetensors"
+        },
+        "bf16": {
+          "sft": "moss_image_sft_bf16.safetensors",
+          "text_encoder": "qwen3.5_9b_bf16.safetensors"
         }
       }
     }

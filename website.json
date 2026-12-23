@@ -3,8 +3,8 @@
   "sets": [
     {
       "folder": "MOSS Image",
-      "label": "MOSS-Image / Kromoss",
-      "description": "Text-to-image generation. Leave KROMOSS off for MOSS SFT, or turn it on for Kromoss with the 8-step LoRA."
+      "label": "MOSS-Image",
+      "description": "Text-to-image generation with MOSS SFT. Use the 8-step turbo path, or turn on FULL GENERATION for 25 steps without the turbo LoRA."
     },
     {
       "folder": "Qwen Image 2.1",
@@ -54,8 +54,8 @@
   ],
   "environment": {
     "DOWNLOAD_MOSS": {
-      "label": "MOSS-Image / Kromoss",
-      "description": "Set true to download MOSS SFT INT8, Kromoss INT8, the Qwen3.5-9B W4A8 text encoder, Flux 2 small VAE and 8-step LoRA, and install the MOSS Image workflow. The KROMOSS toggle selects the sampling path. Requires ComfyUI 0.42.1 or newer; no Hugging Face access approval is needed."
+      "label": "MOSS-Image",
+      "description": "Set true to download MOSS SFT, the Qwen3.5-9B text encoder, the FLUX.2 VAE and the 8-step turbo LoRA, and install the MOSS Image workflow. No Hugging Face access approval is needed."
     },
     "download_qwen_21": {
       "label": "Qwen Image 2.1",
@@ -90,6 +90,9 @@
     },
     "BOOGU_PRECISION": {
       "description": "Use bf16 or fp8 for the Boogu models, independently of Qwen. Copied workflows use the selected files."
+    },
+    "MOSS_PRECISION": {
+      "description": "Use int8 or bf16 for the MOSS SFT model and its text encoder. Copied workflows use the selected files."
     },
     "download_ideogram46": {
       "label": "Ideogram 4.6",
