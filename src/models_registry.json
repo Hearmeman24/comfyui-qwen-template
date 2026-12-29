@@ -191,7 +191,7 @@
     "subdir": "text_encoders"
   },
   "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors": {
-    "url": "https://huggingface.co/lodestones/Kromoss/resolve/main/experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors",
+    "url": "https://huggingface.co/lodestones/Kromoss/resolve/af18c55dfbe40471e141ec2558f703c7156a7d4a/experimental/checkpoints/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors",
     "subdir": "loras"
   },
   "sam3.1_multiplex_fp16.safetensors": {

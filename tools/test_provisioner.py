@@ -91,8 +91,8 @@ MOSS_URLS = {
         "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/vae/flux2-vae.safetensors"
     ),
     "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors": (
-        "https://huggingface.co/lodestones/Kromoss/resolve/main/experimental/"
-        "opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors"
+        "https://huggingface.co/lodestones/Kromoss/resolve/af18c55dfbe40471e141ec2558f703c7156a7d4a/"
+        "experimental/checkpoints/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors"
     ),
     **{p["sft"]: f"{MOSS_REPO}diffusion_models/{p['sft']}" for p in MOSS_PROFILES.values()},
     **{p["text_encoder"]: f"{MOSS_REPO}text_encoders/{p['text_encoder']}"
